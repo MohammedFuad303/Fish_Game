@@ -1,5 +1,6 @@
 import sqlite3
 
+# The database file name
 DB_FILE = "fish_game.db"
 
 # A function which creates the users, scores and admins tables if they don’t exist yet
@@ -16,7 +17,7 @@ def create_tables():
 def add_user(username, password_hash):
     conn = sqlite3.connect(DB_FILE)
     try:
-        conn.execute("INSERT INTO users VALUES (?, ?)", (username, password_hash))
+        conn.execute("INSERT INTO users VALUES (?, ?)", (username, password_hash)) # Written by AI
         conn.commit()
         return True
     except sqlite3.IntegrityError:
@@ -27,7 +28,7 @@ def add_user(username, password_hash):
 #  function which returns the stored hash for a user, or None if there’s no such user
 def get_password_hash(username):
     conn = sqlite3.connect(DB_FILE)
-    row = conn.execute("SELECT password_hash FROM users WHERE username = ?", (username,)).fetchone()
+    row = conn.execute("SELECT password_hash FROM users WHERE username = ?", (username,)).fetchone() # Written by AI
     conn.close()
     if row is None:
         return None
@@ -56,7 +57,7 @@ def get_score(username):
 # A function which returns the highest scores, best first
 def get_top_scores(limit=5):
     conn = sqlite3.connect(DB_FILE)
-    rows = conn.execute("SELECT username, score, rounds FROM scores ORDER BY score DESC LIMIT ?", (limit,)).fetchall()
+    rows = conn.execute("SELECT username, score, rounds FROM scores ORDER BY score DESC LIMIT ?", (limit,)).fetchall() # Written by AI
     conn.close()
     return rows
 

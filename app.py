@@ -21,13 +21,13 @@ games = {}
 # stores its answer on the server under a random game ID, and shows the page
 @app.route("/")
 def home():
-    session["visits"] = session.get("visits", 0) + 1
+    session["visits"] = session.get("visits", 0) + 1 # Written by AI
 
     puzzle = api_client.solve_puzzle()
     if puzzle is None:
         return "Could not get a puzzle from the API. Try again later."
 
-    game_id = str(uuid.uuid4())
+    game_id = str(uuid.uuid4()) # Written by AI
     games[game_id] = {"fish": puzzle["fish"], "chest": puzzle["chest"]}
     session["game_id"] = game_id
 
@@ -39,7 +39,7 @@ def home():
                            rounds=session.get("rounds", 0),
                            visits=session["visits"],
                            username=session.get("username"), 
-                           is_admin=storage.is_admin(session.get("username")),
+                           is_admin=storage.is_admin(session.get("username")), # Written by AI
                            message=message)
 
 
@@ -67,7 +67,7 @@ def guess():
         session["score"] = session.get("score", 0) + 1
 
     if session.get("username"):
-        storage.save_score(session["username"], session.get("score", 0), session["rounds"])
+        storage.save_score(session["username"], session.get("score", 0), session["rounds"]) # Written by AI
 
     if correct:
         return "Correct! <a href='/'>Next puzzzle</a>"
@@ -141,7 +141,7 @@ def admin():
     username = session.get("username")
 
     if not username or not storage.is_admin(username):
-        return "Not allowed. <a href='/'>Back to the game</a>", 403
+        return "Not allowed. <a href='/'>Back to the game</a>", 403 # Written by AI
 
     users = storage.get_all_usernames()
     return render_template("admin.html", username=username, users=users)
