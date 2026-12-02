@@ -92,7 +92,7 @@ def register():
                 message = "Account created!"
             else:
                 message = "The username is already taken."
-    return render_template("register.html", message=message)
+    return redirect(url_for("login"))
 
 
 # A function which checks the password against the stored hash, 
