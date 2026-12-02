@@ -89,10 +89,11 @@ def register():
         else:
             saved = storage.add_user(username, generate_password_hash(password))
             if saved:
-                message = "Account created!"
+                return redirect(url_for("login"))
             else:
                 message = "The username is already taken."
-    return redirect(url_for("login"))
+
+    return render_template("register.html", message=message)
 
 
 # A function which checks the password against the stored hash, 
